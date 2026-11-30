@@ -1,0 +1,8 @@
+{
+  "name": "udhaar-vani",
+  "version": "1.0.0",
+  "description": "Voice-first udhaar (credit) ledger for kirana shop owners - Hindi, Tamil, English",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test tests/udhaar.test.js" },
+  "license": "MIT"
+}

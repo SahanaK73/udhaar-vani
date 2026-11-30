@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Udhaar Vani – speak your shop ledger</title>
+  <meta name="theme-color" content="#0f5132">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>उधार वाणी <span>Udhaar Vani</span></h1>
+      <p class="tag" id="aiBadge">AI assist: checking…</p>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="hi" class="on">हिन्दी</button>
+      <button data-lang="ta">தமிழ்</button>
+      <button data-lang="en">English</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <section class="stage">
+      <button id="mic" class="mic" aria-label="Tap and speak">
+        <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg>
+      </button>
+      <p id="status" class="status">Tap and speak</p>
+      <p id="transcript" class="transcript" aria-live="polite"></p>
+      <button id="retry" class="retry" hidden>Try again</button>
+
+      <div id="card" class="card" hidden aria-live="polite">
+        <div class="mark" id="cardMark"></div>
+        <div>
+          <div class="card-title" id="cardTitle"></div>
+          <div class="card-lines" id="cardLines"></div>
+        </div>
+      </div>
+      <p id="reply" class="reply" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Try without a microphone</h2>
+      <div class="row">
+        <button id="demo" class="btn primary">▶ Demo mode</button>
+        <form id="typeForm" class="type">
+          <input id="typeInput" type="text" autocomplete="off" placeholder="Type here, e.g. Ramesh ne 250 ka saman udhaar liya">
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </div>
+      <p class="hint">Say: <b>"Ramesh ne 250 ka saman udhaar liya"</b> → <b>"haan"</b>. Then <b>"Ramesh ne 100 diye"</b>, <b>"Ramesh ka kitna baaki hai?"</b>, <b>"sabse zyada kiska baaki hai?"</b>, <b>"undo"</b>.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Ledger <small>(display only)</small></h2>
+      <ul id="ledger" class="ledger"></ul>
+      <h2>Recent entries</h2>
+      <ul id="recent" class="recent"></ul>
+      <button id="reset" class="btn ghost">Clear all data</button>
+    </section>
+  </main>
+
+  <footer>Data stays on this device (localStorage). No login. Built for the Build for Bharat hackathon.</footer>
+
+  <script src="parser.js"></script>
+  <script src="messages.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
